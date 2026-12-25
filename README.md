@@ -9,7 +9,7 @@
 | Platform | Status | Play / Download |
 | :--- | :---: | :--- |
 | 🌐 **Web (Vercel + PWA)** | Ready | [Play Free in Browser](https://gullyracket.vercel.app/) *(Auto-updates + Desktop PWA)* |
-| 💻 **Windows Desktop (`.exe`)** | Ready | [Download Windows Installer (`.exe`)](https://github.com/YOUR_USERNAME/GullyRacket/releases/latest) *(Online Auto-Update + Full Offline Play)* |
+| 💻 **Windows Desktop (`.exe`)** | Ready | [Download Windows Installer (`.exe`)](https://github.com/SayhamKayes/Gully-Racket-Game/releases/latest) *(Online Auto-Update + Full Offline Play)* |
 | 🕹️ **CrazyGames** | Ready | [Play on CrazyGames](https://www.crazygames.com/) *(Coming Soon / Link Here)* |
 | 📱 **Android (Google Play)** | Ready | [Get it on Google Play](https://play.google.com/store) *(Coming Soon / Link Here)* |
 
