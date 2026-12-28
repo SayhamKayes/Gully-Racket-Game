@@ -17,6 +17,100 @@
 
 ---
 
+## 🎬 Official 120 FPS Game Trailer & Screenshot Showcase
+
+<p align="center">
+  <a href="https://gullyracket.vercel.app/trailer" target="_blank">
+    <img src="./public/trailer-thumb.jpg" alt="Watch Gully Racket Official 120 FPS Full HD Trailer" width="100%" />
+  </a>
+  <br />
+  <a href="https://gullyracket.vercel.app/trailer" target="_blank">
+    <b>Watch Official 120 FPS Full HD Trailer</b>
+  </a>
+</p>
+
+### 🖼️ Game Menus, Custom Player Studio & World Championship
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/12-game-menu-screen_lyg7la.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/12-game-menu-screen_lyg7la.png" width="100%" alt="Main Menu Hub" /></a><br />
+      <b>Main Menu Hub (5 Game Modes)</b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/11-player-profile-creation_ztjwz3.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/11-player-profile-creation_ztjwz3.png" width="100%" alt="Custom Player Studio" /></a><br />
+      <b>Custom Player Profile Creation Studio</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/13-world-championship-groups_vui8pc.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/13-world-championship-groups_vui8pc.png" width="100%" alt="World Championship 16 Groups" /></a><br />
+      <b>World Championship (64 Teams · 16 Groups)</b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/14-world-championship-bracket_qzkdft.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/14-world-championship-bracket_qzkdft.png" width="100%" alt="World Championship Knockout Bracket" /></a><br />
+      <b>World Championship Knockout Bracket (R32 -> Final)</b>
+    </td>
+  </tr>
+</table>
+
+### 🏟️ All 10 3D Arenas Gameplay Showcase
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/01-gameplay-old-dhaka-alley_ai8vay.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/01-gameplay-old-dhaka-alley_ai8vay.png" width="100%" alt="01 Old Dhaka Alley" /></a><br />
+      <b>#01 পুরান ঢাকার গলি (Old Dhaka Alley)</b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477693/02-gameplay-school-field_sfvyxb.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477693/02-gameplay-school-field_sfvyxb.png" width="100%" alt="02 Neighborhood School Field" /></a><br />
+      <b>#02 মহল্লার স্কুল মাঠ (Neighborhood School Field)</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/03-gameplay-campus-quad_gz0wq7.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/03-gameplay-campus-quad_gz0wq7.png" width="100%" alt="03 Campus Hall Courtyard" /></a><br />
+      <b>#03 কলেজ হল চত্বর (Campus Hall Courtyard)</b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/04-gameplay-dhanmondi-rooftop_eorq6r.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/04-gameplay-dhanmondi-rooftop_eorq6r.png" width="100%" alt="04 Dhanmondi Rooftop Court" /></a><br />
+      <b>#04 ধানমন্ডি ছাদ কোর্ট (Dhanmondi Rooftop Court)</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/05-gameplay-gulshan-turf_bq9cdr.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/05-gameplay-gulshan-turf_bq9cdr.png" width="100%" alt="05 Gulshan Corporate Sky-Turf" /></a><br />
+      <b>#05 গুলশান কর্পোরেট টার্ফ (Gulshan Sky-Turf)</b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477687/06-gameplay-skyline-terrace_dvx6f3.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477687/06-gameplay-skyline-terrace_dvx6f3.png" width="100%" alt="06 Skyline Terrace Arena" /></a><br />
+      <b>#06 স্কাইলাইন টেরেস অ্যারেনা (Skyline Terrace)</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477687/07-gameplay-district-gym_ejkyjs.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477687/07-gameplay-district-gym_ejkyjs.png" width="100%" alt="07 District Indoor Gym" /></a><br />
+      <b>#07 জেলা ইনডোর জিমনেসিয়াম (District Indoor Gym)</b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/08-gameplay-national-hall_bfrjgi.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477686/08-gameplay-national-hall_bfrjgi.png" width="100%" alt="08 National Badminton Hall" /></a><br />
+      <b>#08 জাতীয় ব্যাডমিন্টন হল (National Badminton Hall)</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477687/09-gameplay-grand-arena_rzzt8h.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477687/09-gameplay-grand-arena_rzzt8h.png" width="100%" alt="09 Grand Championship Arena" /></a><br />
+      <b>#09 গ্র্যান্ড চ্যাম্পিয়নশিপ এরিনা (Grand Arena)</b>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/10-gameplay-world-championship_axshl5.png"><img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798477688/10-gameplay-world-championship_axshl5.png" width="100%" alt="10 World VIP Championship Arena" /></a><br />
+      <b>#10 ওয়ার্ল্ড ভিআইপি চ্যাম্পিয়নশিপ এরিনা (World Cup)</b>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 🚀 What's New in `v1.1.0`
 
 - **Tournament Mode Hub (3 Tracks):** Split into **Gully Championship (9 Cups)**, **World Badminton Championship (64 Teams: 16 Groups of 4 -> Top 2 -> R32 -> R16 -> QF -> SF -> Final)** in an exclusive **World VIP Championship Arena**, and **Custom Tournament (Coming Soon)**.
@@ -210,7 +304,7 @@ GullyRacket/
 - **8-Directional 9-Zone Shot Control:** Aim deep, mid, or short to the left, center, or right with `WASD` + `H`/`J`, execute **Jump Half-Smashes (`Space + J`)**, steep/mid/deep **Jump Smashes (`Space + H`)**, and deceive opponents with directional feints.
 - **Authentic Animations & Physics:** Forehand & backhand swings, timing indicator (`Perfect / Good / Early / Late`), rooftop wind drift, forward belly-slide & lateral racket-first dives, and **Power Shot body-hit knockdowns**.
 - **Balanced 1:1 Dynamic Energy System:** Sprinting and diving drains stamina and gradually slows movement; controlled positioning recovers energy smoothly.
-- **Optimized Zero-Bloat GPU Engine:** Live 9-venue attract showcase, projected zero-shadow-map ground shadows, instanced spectators, procedural textures, and rich **Web Audio API** acoustics (180 venue SFX + full Bengali / English localization).
+- **Optimized Zero-Bloat GPU Engine:** Live 9-venue attract showcase, projected zero-shadow-map ground shadows, instanced spectators, procedural textures, and rich **Web Audio API** acoustics (190+ venue SFX including bustling Old Dhaka moholla chatter, open-field school night crickets & wildlife, festive tournament crowd ambience, and full Bengali / English localization).
 
 ---
 
