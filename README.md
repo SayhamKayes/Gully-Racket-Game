@@ -21,7 +21,7 @@
 
 <p align="center">
   <a href="https://gullyracket.vercel.app/trailer" target="_blank">
-    <img src="./public/trailer-thumb.jpg" alt="Watch Gully Racket Official 120 FPS Full HD Trailer" width="100%" />
+    <img src="https://res.cloudinary.com/dhxmgl25b/image/upload/v1798485037/trailer-thumb_sd2hjl.jpg" alt="Watch Gully Racket Official 120 FPS Full HD Trailer" width="100%" />
   </a>
   <br />
   <a href="https://gullyracket.vercel.app/trailer" target="_blank">
