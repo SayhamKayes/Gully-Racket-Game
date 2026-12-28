@@ -1,77 +1,252 @@
-# 🏸 Gully Racket | ঢাকার গলি থেকে গ্র্যান্ড এরিনা ব্যাডমিন্টন
+# 🏸 Gully Racket (`v1.1.0`) | ঢাকার গলি থেকে গ্র্যান্ড এরিনা ব্যাডমিন্টন
 
-> **3D Street, Rooftop & World Championship Badminton**: Winter halogen lights, misty Dhaka alleys, steaming pitha stalls, **10 handcrafted 3D arenas**, **267+ unique characters**, **10 knockout tournaments**, **1v1 & 2v2 Doubles**, and high-voltage jump smashes!
+> **3D Street, Rooftop & World Championship Badminton:** Winter halogen lights, misty Dhaka alleys, steaming pitha stalls, **10 handcrafted 3D arenas**, **267+ unique characters**, **10 tournaments (including a 64-team 16-Group World Championship)**, **1v1 & 2v2 Doubles**, **true 8-directional shot control**, and high-voltage jump smashes!
 
 ---
 
 ## 🎮 Play & Download (সব প্ল্যাটফর্ম)
 
-| Platform | Status | Play / Download |
-| :--- | :---: | :--- |
-| 🌐 **Web (Vercel + PWA)** | Ready | [Play Free in Browser](https://gullyracket.vercel.app/) *(Instant updates + Desktop PWA)* |
-| 💻 **Windows Desktop (`.exe`)** | Ready | [Download Windows Installer (`.exe`)](https://github.com/SayhamKayes/Gully-Racket-Game/releases/latest) *(In-app Update Alerts + Full Offline Play)* |
-| 🕹️ **CrazyGames** | Ready | [Play on CrazyGames](https://www.crazygames.com/) *(Coming Soon / Link Here)* |
-| 📱 **Android (Google Play)** | Ready | [Get it on Google Play](https://play.google.com/store) *(Coming Soon / Link Here)* |
+| Platform | Version | Status | Play / Download |
+| :--- | :---: | :---: | :--- |
+| 🌐 **Web (Vercel + PWA)** | `v1.1.0` | Live | [Play Free in Browser](https://gullyracket.vercel.app/) *(Instant updates + Installable PWA)* |
+| 💻 **Windows Desktop (`.exe`)** | `v1.1.0` | Live | [Download Windows Setup (`v1.1.0`)](https://github.com/SayhamKayes/Gully-Racket-Game/releases/latest) *(Direct Fullscreen, `F11` toggle, Offline Play & In-App Updates)* |
+| 🕹️ **CrazyGames** | `v1.1.0` | Ready | [Play on CrazyGames](https://www.crazygames.com/) *(SDK v3 integrated)* |
+| 📱 **Android (Google Play)** | `v1.1.0` | Ready | [Get it on Google Play](https://play.google.com/store) *(Capacitor Native Wrapper + Touch Controls)* |
 
-> **Tip:** The Windows Desktop `.exe` installs cleanly into its own `Gully Racket` folder, works 100% offline, and automatically notifies you inside the app whenever a new version is published!
+> **Desktop Tip:** The Windows `.exe` launches directly in native fullscreen (press **`F11`** anytime to toggle windowed mode), includes built-in **Exit** buttons in the HUD and Pause menu, runs 100% offline, and notifies you inside the app whenever a new update is published.
+
+---
+
+## 🚀 What's New in `v1.1.0`
+
+- **Tournament Mode Hub (3 Tracks):** Split into **Gully Championship (9 Cups)**, **World Badminton Championship (64 Teams: 16 Groups of 4 -> Top 2 -> R32 -> R16 -> QF -> SF -> Final)** in an exclusive **World VIP Championship Arena**, and **Custom Tournament (Coming Soon)**.
+- **3D In-Court Trophy Lifting Ceremony:** Tournament Final champions (both player and opponent) celebrate directly on the court with a two-handed 3D trophy lift, close-up camera, and confetti.
+- **Quick Match `1v1` & `2v2` Doubles:** Pick any fighter from all **267+ characters** (plus custom players) across all **10 arenas** with side-by-side team cards, BWF doubles sidelines, smart AI teammates, and **4 independent Power & Energy HUD bars**.
+- **True 8-Directional 9-Zone Shot Physics & Jump Half-Smash:** Full `WASD` directional aiming across 9 court zones, **Jump Half-Smash (`Space + J`)**, steep/mid/deep jump smashes, tight/classic/slice drops, feint/deception bonus, anatomically accurate Forehand/Backhand lateral dives, and full online guest sync.
+- **5 Pro Racket Ready Stances & Expanded Custom Player Studio:** 5 distinct badminton stances (`Ready`, `High Guard`, `Shoulder`, `Backhand`, `Low Cool`) distributed across all 267+ fighters and selectable in the full-body Custom Player Creator/Editor (with 5 outfit presets, separate Upper, Lower, and 7 3D Shoe styles).
+- **Handcrafted Flat-Vector Main Hub UI:** Replaced static bitmap menu cards with crisp procedural 2D canvas court art, matte slate cards, and live progress badges.
+- **Desktop Direct Fullscreen & Exit Controls:** Native fullscreen startup on Windows (`ready-to-show` + `v1.0.0` backward-compatible auto-fullscreen), `F11` toggle, and working Exit buttons across both fresh and live-updated desktop installs.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+    subgraph Client["UI & Application Shell"]
+        HTML["index.html & main.css"]
+        CTRL["src/main.js (App Controller & HUD)"]
+        UI["src/ui/ (venuePreviews.js, trophies.js, icons.js)"]
+        I18N["src/i18n/translations.js (BN / EN)"]
+    end
+
+    subgraph Core3D["3D Engine & Physics (Three.js)"]
+        ENG["GameEngine.js (Match Loop, AI, 8-Dir Physics, 1v1/2v2)"]
+        SHUTTLE["Shuttlecock.js (Drag, Wind, Spin, Knockdown)"]
+        PMESH["PlayerMesh.js (3D Rig, 5 Stances, Dives, 3D Trophy Lift)"]
+        SCENE["SceneBuilder.js + CrowdBuilder.js + BreathVapor.js"]
+        VENUES["10 Modular Venues (OldDhaka .. WorldVipArena)"]
+        TEX["ProceduralTextures.js (Zero-Image Procedural PBR)"]
+    end
+
+    subgraph Systems["Game Data, Progression & Audio"]
+        CHARS["characters.js (267+ Unique Fighters + Custom Schema)"]
+        TOURN["TournamentEngine.js + tournamentData.js (9 Cups + 64-Team World Cup)"]
+        STORE["StorageManager.js (localStorage, Shared Rating & 200 SP Pool)"]
+        AUDIO["SoundEngine.js + VenueSoundBank.js (Web Audio + 180 Venue SFX)"]
+        NET["OnlineMultiplayer.js (PeerJS WebRTC P2P Sync)"]
+    end
+
+    subgraph Platforms["Multi-Platform Runtime & Live Updates"]
+        BRIDGE["PlatformBridge.js (Web / Electron / Capacitor / CrazyGames)"]
+        UPD["UpdateManager.js + public/version.json"]
+        WEB["Vercel Web + PWA (sw.js)"]
+        DESK["Electron Desktop (desktop/main.cjs + preload.cjs)"]
+        MOB["Android App (Capacitor)"]
+        CG["CrazyGames Portal (SDK v3)"]
+    end
+
+    HTML --> CTRL
+    UI --> CTRL
+    I18N --> CTRL
+    CTRL --> ENG
+    CTRL --> TOURN
+    CTRL --> STORE
+    CTRL --> NET
+    CTRL --> BRIDGE
+    CTRL --> UPD
+
+    ENG --> SHUTTLE
+    ENG --> PMESH
+    ENG --> SCENE
+    ENG --> AUDIO
+    SCENE --> VENUES
+    SCENE --> TEX
+    TOURN --> CHARS
+    PMESH --> CHARS
+
+    BRIDGE --> WEB
+    BRIDGE --> DESK
+    BRIDGE --> MOB
+    BRIDGE --> CG
+    UPD --> DESK
+    UPD --> MOB
+```
+
+### World Badminton Championship (`64 Teams`) Flow
+
+```mermaid
+flowchart LR
+    UNLOCK["Win All 9 Gully Cups"] --> GROUPS["16 Groups of 4 Teams (64 Total)"]
+    GROUPS --> TOP2["Top 2 Per Group Advance (32 Teams)"]
+    TOP2 --> R32["Round of 32 (11 pts)"]
+    R32 --> R16["Round of 16 (11 pts)"]
+    R16 --> QF["Quarterfinals (11 pts)"]
+    QF --> SF["Semifinals (21 pts)"]
+    SF --> FINAL["Grand Final (21 pts)"]
+    FINAL --> CEREMONY["3D In-Court Trophy Lifting Ceremony"]
+```
+
+### Controlled Multi-Platform Update Flow
+
+```mermaid
+sequenceDiagram
+    participant Dev as Developer (GitHub + Vercel)
+    participant Ver as public/version.json (Vercel)
+    participant Desk as Electron Desktop (.exe)
+    participant Mob as Android App (Play Store)
+
+    Dev->>Ver: Deploy new UI / features + bump version.json
+    Desk->>Ver: Check desktop.version on launch
+    alt Newer version available
+        Desk-->>Desk: Show In-App Update Modal (optional or forceUpdate)
+        Desk->>Ver: User clicks "Update Now" -> clearCache & load live Vercel bundle
+    else Already up to date
+        Desk-->>Desk: Launch directly in fullscreen (live or offline local dist)
+    end
+    Mob->>Ver: Check android.version on launch
+    alt Newer Android build available
+        Mob-->>Mob: Show Update Modal -> redirect to Google Play Store
+    end
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+GullyRacket/
+├── index.html                      # App shell, modals, tournament bracket & HUD markup
+├── vite.config.js                  # Multi-target Vite config (web, desktop, mobile, crazygames)
+├── capacitor.config.json           # Android Capacitor configuration
+├── vercel.json                     # Vercel hosting & SPA routing rules
+├── public/
+│   ├── version.json                # Remote version manifest for Desktop & Android update popups
+│   ├── manifest.json & sw.js       # PWA manifest and offline Service Worker
+│   └── audio/                      # Crowd claps & localized voice callouts
+├── desktop/
+│   ├── main.cjs                    # Electron main process (fullscreen, F11, IPC quit, live updates)
+│   ├── preload.cjs                 # Secure contextBridge API (electronAPI)
+│   ├── config.json                 # Live Vercel URL configuration
+│   ├── electron-builder.json       # NSIS installer + portable .exe build config
+│   └── installer.nsh               # Custom NSIS install folder ("Gully Racket")
+├── scripts/
+│   ├── build-crazygames.mjs        # Automated CrazyGames relative-path bundle & ZIP builder
+│   ├── generate-icons.mjs          # Multi-platform icon generator
+│   └── generate-gemini-voices.mjs  # Voice callout asset generator
+├── src/
+│   ├── main.js                     # Master UI controller, match orchestration & input bindings
+│   ├── config/brand.js             # Brand metadata, version & desktop installer URL
+│   ├── i18n/translations.js        # Complete Bengali (BN) & English (EN) localization
+│   ├── network/OnlineMultiplayer.js # PeerJS WebRTC P2P rooms, state sync & rematch invites
+│   ├── platform/
+│   │   ├── PlatformBridge.js       # Cross-platform fullscreen, quit, haptics & SDK hooks
+│   │   └── UpdateManager.js        # Semantic version comparison & update modal trigger
+│   ├── storage/StorageManager.js   # Non-destructive localStorage persistence, SP & rankings
+│   ├── styles/main.css             # Responsive glass/matte UI styling & bracket layout
+│   ├── ui/
+│   │   ├── venuePreviews.js        # Procedural 2D Canvas hub cards & venue thumbnails
+│   │   ├── trophies.js             # 10 unique SVG tournament trophy artworks
+│   │   └── icons.js                # Vector UI icons
+│   └── game/
+│       ├── GameEngine.js           # Three.js render loop, 1v1/2v2 rules, AI & 8-dir physics
+│       ├── Shuttlecock.js          # Aerodynamic drag, wind drift, spin & knockdown detection
+│       ├── PlayerMesh.js           # Articulated 3D character rig, 5 stances, dives & trophy lift
+│       ├── SceneBuilder.js         # Court builder, lighting, projected shadows & banners
+│       ├── CrowdBuilder.js         # Instanced animated spectators & tournament festoons
+│       ├── BreathVapor.js          # Winter cold-air breath vapor particles
+│       ├── ProceduralTextures.js   # Procedural court, wood, jersey & signage textures
+│       ├── SoundEngine.js          # Web Audio API synth, spatial acoustics & crowd audio
+│       ├── VenueSoundBank.js       # 180 venue-specific ambient & event sound effects
+│       ├── characters.js           # 267+ unique fighters + custom player data structures
+│       ├── TournamentEngine.js     # Bracket engine (16/24/32 KO + 16-group 64-team World Cup)
+│       ├── tournamentData.js       # 10 tournament definitions, seedings & unlock rules
+│       ├── venues.js               # 10 venue configs, wind profiles & lighting palettes
+│       └── venues/                 # 10 dedicated 3D arena builders + shared VenueProps.js
+├── android/                        # Capacitor Android Studio project
+└── crazygames/                     # CrazyGames build output & submission ZIP
+```
 
 ---
 
 ## ✨ Key Features
 
-### 5 Game Modes on the Main Hub
+### 5 Game Modes on the Handcrafted Main Hub
 - **গলির র‍্যাকেট (Career Mode):** Battle through **9 handcrafted 3D venues** across 3 Championship Tiers against **96 unique sequential rivals**, complete **3-Round Venue Unlock Boss Series (`11 pts` per set, Best of 3)**, and chase **Hard Mode Golden Stars**.
-- **টুর্নামেন্ট মোড (Knockout Tournaments):** Compete across **10 preset Knockout Tournaments** (`16`, `24` with Top-8 Seed Byes, `32`, and the `64`-team **World Badminton Championship**) featuring **168 unique tournament pros**, **10 unique trophies**, a connected left-to-right interactive bracket tree, festive court banners & crowd festoons, and a **live in-court 3D Trophy Lifting Ceremony** for the Final champion!
-- **কুইক ম্যাচ (Quick Match 1v1 & 2v2 Doubles):** Pick any fighter from the entire **267+ character roster** (plus your custom players) across all **10 arenas**. Features official BWF doubles sidelines, smart complementary AI teammates, and **individual Power Shot & Energy HUD bars for all 4 players**.
-- **বন্ধুর সাথে খেলো (Play with a Friend):** Challenge friends via **Live Online Room Code (WebRTC P2P)** with rematch invites & disconnect alerts, or play **Local 2P Same Keyboard** on one PC.
-- **প্র্যাকটিস মোড (Practice Mode):** Free-court training to sharpen clears, net drops, jump smashes, and dives.
+- **টুর্নামেন্ট মোড (Tournament Hub):**
+  - **Gully Championship (9 Cups):** Sequential knockout brackets (`16`, `24` with Top-8 Seed Byes, and `32` teams) featuring **168 unique tournament pros**, **9 unique trophies**, festive banners & crowd festoons, fighter switcher, and **live 3D Trophy Lifting Ceremony**.
+  - **World Badminton Championship (64 Teams):** Unlocks after winning all 9 Gully Cups. Features **16 Groups of 4** where the Top 2 advance into a 32-team knockout bracket inside the exclusive **World VIP Championship Arena**.
+  - **Custom Tournament:** Planned for an upcoming release (`Coming Soon`).
+- **কুইক ম্যাচ (Quick Match `1v1` & `2v2` Doubles):** Pick any fighter from the entire **267+ character roster** (plus custom players) across all **10 arenas**. Includes official BWF doubles sidelines, smart complementary AI teammates, and **individual Power Shot & Energy HUD bars for all 4 players**.
+- **বন্ধুর সাথে খেলো (Play with a Friend):** Challenge friends via **Live Online Room Code (WebRTC P2P)** with full 8-directional aiming, dive & stance sync, rematch invites, and instant disconnect alerts, or play **Local 2P Same Keyboard** on one PC.
+- **প্র্যাকটিস মোড (Practice Mode):** Free-court training to sharpen clears, drops, jump half-smashes, jump smashes, and dives.
 
-### Custom Player Studio & 9-Level RPG Progression
-- **Full-Body Custom Player Creator & Editor:** Design and edit your own custom players anytime with live full-body preview, **5 outfit presets**, separate **Upper**, **Lower**, **3D Shoes (7 styles)**, **Face Styles**, **Hair Styles**, **Body Builds**, **Playing Hand**, and **Racket Colors**.
-- **200 Skill Points (SP) & 9 Stat Levels (`30 → 99`):** Start every fighter with a balanced **90-point base build** and upgrade **Power**, **Speed**, and **Technique** across **9 levels** with real 3D physics impact (smash speed, court speed, tight net drop control, and lower out-of-bounds risk).
-- **Shared Account Rank Rating & Shared SP Pool:** Your **Account Rank Rating** and earned **SP Pool** carry across all heroes and custom players, while each character keeps its own custom stat build, **OVR score**, and **Win/Match record** so you can switch fighters anytime without re-grinding.
+### Custom Player Studio, 5 Stances & 9-Level RPG Progression
+- **Full-Body Custom Player Creator & Editor:** Design and edit custom players anytime with live full-body preview, **5 outfit presets**, separate **Upper**, **Lower**, **7 3D Shoe Styles**, **Face Styles**, **Hair Styles**, **Body Builds**, **Playing Hand**, **Racket Colors**, and **5 Pro Racket Stances**.
+- **200 Skill Points (SP) & 9 Stat Levels (`30 -> 99`):** Every fighter starts with a balanced **90-point base build** and upgrades **Power**, **Speed**, and **Technique** across **9 levels** with direct 3D physics impact (smash speed, court speed, tight net drops, and reduced out-of-bounds risk).
+- **Shared Account Rank Rating & Shared SP Pool:** Your **Account Rank Rating** and earned **SP Pool** carry across all heroes and custom players, while each character keeps its own custom stat build, **OVR score**, and **Win/Match record**.
 
 ### True 3D Gameplay, Physics & Audio
-- **Authentic Badminton Mechanics:** Real Forehand & Backhand swings (overhead, sidearm, underhand), timing indicator (`Perfect / Good / Early / Late`), rooftop wind drift, forward belly-slide & lateral dives, and dramatic **Power Shot body-hit knockdowns**.
-- **Balanced 1:1 Dynamic Energy System:** Sprinting and diving drains energy and subtly slows movement; smart court positioning recovers stamina smoothly.
-- **Live 9-Venue Intro Showcase & Optimized GPU Engine:** Opens with a live AI-vs-AI showcase cycling across venues, built with zero-GPU-cost projected ground shadows and smart FPS budgeting for silky-smooth performance.
-- **Rich Spatial Audio:** Realistic feather-shuttle acoustics, air-whoosh misses, 180 unique venue-specific ambient & event sound effects, crowd cheering, and full **Bengali / English** localization.
+- **8-Directional 9-Zone Shot Control:** Aim deep, mid, or short to the left, center, or right with `WASD` + `H`/`J`, execute **Jump Half-Smashes (`Space + J`)**, steep/mid/deep **Jump Smashes (`Space + H`)**, and deceive opponents with directional feints.
+- **Authentic Animations & Physics:** Forehand & backhand swings, timing indicator (`Perfect / Good / Early / Late`), rooftop wind drift, forward belly-slide & lateral racket-first dives, and **Power Shot body-hit knockdowns**.
+- **Balanced 1:1 Dynamic Energy System:** Sprinting and diving drains stamina and gradually slows movement; controlled positioning recovers energy smoothly.
+- **Optimized Zero-Bloat GPU Engine:** Live 9-venue attract showcase, projected zero-shadow-map ground shadows, instanced spectators, procedural textures, and rich **Web Audio API** acoustics (180 venue SFX + full Bengali / English localization).
 
 ---
 
 ## 🏟️ The 10 Arenas & Progression
 
-### Mode 1: পাড়ার শীতকালীন কাপ *(Para Winter Cup)*
+### Tier 1: পাড়ার শীতকালীন কাপ *(Para Winter Cup)*
 | # | Venue | Medium Power Range | Hard Mode |
 | :---: | :--- | :---: | :---: |
-| 1 | **পুরান ঢাকার গলি** *(Old Dhaka Alley)* | `1,000 → 1,250` | `1,250 → 1,550` |
-| 2 | **মহল্লার স্কুল মাঠ** *(Neighborhood School Field)* | `1,330 → 1,600` | `1,600 → 1,920` |
-| 3 | **কলেজ হল চত্বর** *(Campus Hall Courtyard)* | `1,690 → 1,950` | `2,000 → 2,320` |
+| 1 | **পুরান ঢাকার গলি** *(Old Dhaka Alley)* | `1,000 -> 1,250` | `1,250 -> 1,550` |
+| 2 | **মহল্লার স্কুল মাঠ** *(Neighborhood School Field)* | `1,330 -> 1,600` | `1,600 -> 1,920` |
+| 3 | **কলেজ হল চত্বর** *(Campus Hall Courtyard)* | `1,690 -> 1,950` | `2,000 -> 2,320` |
 
-### Mode 2: রুফটপ চ্যাম্পিয়নস লীগ *(Rooftop Champions League)*
+### Tier 2: রুফটপ চ্যাম্পিয়নস লীগ *(Rooftop Champions League)*
 | # | Venue | Medium Power Range | Hard Mode |
 | :---: | :--- | :---: | :---: |
-| 4 | **ধানমন্ডি ছাদ কোর্ট** *(Dhanmondi Rooftop Court)* | `2,100 → 2,430` | `2,480 → 2,850` |
-| 5 | **গুলশান কর্পোরেট টার্ফ** *(Gulshan Corporate Sky-Turf)* | `2,530 → 2,860` | `2,930 → 3,300` |
-| 6 | **স্কাইলাইন টেরেস অ্যারেনা** *(Skyline Terrace Arena)* | `2,970 → 3,300` | `3,400 → 3,800` |
+| 4 | **ধানমন্ডি ছাদ কোর্ট** *(Dhanmondi Rooftop Court)* | `2,100 -> 2,430` | `2,480 -> 2,850` |
+| 5 | **গুলশান কর্পোরেট টার্ফ** *(Gulshan Corporate Sky-Turf)* | `2,530 -> 2,860` | `2,930 -> 3,300` |
+| 6 | **স্কাইলাইন টেরেস অ্যারেনা** *(Skyline Terrace Arena)* | `2,970 -> 3,300` | `3,400 -> 3,800` |
 
-### Mode 3: গ্র্যান্ড ইনডোর ওপেন *(Grand Indoor Open)*
+### Tier 3: গ্র্যান্ড ইনডোর ওপেন *(Grand Indoor Open)*
 | # | Venue | Medium Power Range | Hard Mode |
 | :---: | :--- | :---: | :---: |
-| 7 | **জেলা ইনডোর জিমনেসিয়াম** *(District Indoor Gym)* | `3,500 → 3,900` | `4,000 → 4,450` |
-| 8 | **জাতীয় ব্যাডমিন্টন হল** *(National Badminton Hall)* | `4,030 → 4,500` | `4,600 → 5,100` |
-| 9 | **গ্র্যান্ড চ্যাম্পিয়নশিপ এরিনা** *(All-Star 8 Bosses)* | `4,650 → 5,200` | `5,200 → 5,800` |
+| 7 | **জেলা ইনডোর জিমনেসিয়াম** *(District Indoor Gym)* | `3,500 -> 3,900` | `4,000 -> 4,450` |
+| 8 | **জাতীয় ব্যাডমিন্টন হল** *(National Badminton Hall)* | `4,030 -> 4,500` | `4,600 -> 5,100` |
+| 9 | **গ্র্যান্ড চ্যাম্পিয়নশিপ এরিনা** *(All-Star 8 Bosses)* | `4,650 -> 5,200` | `5,200 -> 5,800` |
 
-### Exclusive Tournament Arena
+### Exclusive World Championship Arena
 | # | Arena | Event | Format |
 | :---: | :--- | :--- | :---: |
-| 10 | **ওয়ার্ল্ড ভিআইপি চ্যাম্পিয়নশিপ এরিনা** *(World VIP Championship Arena)* | **World Badminton Championship** | `64 Teams` (`Top 63 Pros + You`) |
+| 10 | **ওয়ার্ল্ড ভিআইপি চ্যাম্পিয়নশিপ এরিনা** *(World VIP Championship Arena)* | **World Badminton Championship** | `64 Teams` (`16 Groups of 4 -> R32 -> Final`) |
 
 ---
 
-## 🏆 10 Knockout Tournaments & 10 Player Ranks
+## 🏆 10 Tournaments & 10 Player Ranks
 
-### Tournament Ladder (11 pts Early Rounds & QF · 21 pts SF & Final)
+### Tournament Ladder (`11 pts` Group / Early / QF · `21 pts` SF & Final)
 1. **পুরান ঢাকার গলি ওপেন** (`16 Teams · 1,250+`)
 2. **মহল্লার স্কুল মাঠ কাপ** (`16 Teams · 1,600+`)
 3. **কলেজ হল চত্বর চ্যাম্পিয়নশিপ** (`16 Teams · 1,950+`)
@@ -81,10 +256,10 @@
 7. **জেলা ইনডোর কাপ** (`16 Teams · 3,900+`)
 8. **জাতীয় ব্যাডমিন্টন চ্যাম্পিয়নশিপ** (`24 Teams · Top-8 Seed Byes · 4,500+`)
 9. **গ্র্যান্ড এরিনা চ্যাম্পিয়নশিপ** (`32 Teams · 5,200+`)
-10. **ওয়ার্ল্ড ব্যাডমিন্টন চ্যাম্পিয়নশিপ** (`64 Teams · World VIP Arena · 5,200+`)
+10. **ওয়ার্ল্ড ব্যাডমিন্টন চ্যাম্পিয়নশিপ** (`64 Teams · 16 Groups of 4 -> R32 -> Final · World VIP Arena · 5,200+`)
 
 ### 10 Player Rank Levels
-`600–899` **গলির নবিশ** *(Gully Rookie)* → `900` **পাড়ার খেলোয়াড়** *(Para Player)* → `1,200` **মহল্লার চ্যাম্প** *(Moholla Champ)* → `1,550` **পাড়া প্রো** *(Para Pro)* → `2,000` **রুফটপ স্টার** *(Rooftop Star)* → `2,450` **স্কাইলাইন ফাইটার** *(Skyline Fighter)* → `2,900` **রুফটপ প্রো** *(Rooftop Pro)* → `3,400` **ইনডোর মাস্টার** *(Indoor Master)* → `3,950` **ন্যাশনাল প্রো** *(National Pro)* → `4,600+` **গ্র্যান্ড প্রো** *(Grand Pro)*
+`600-899` **গলির নবিশ** *(Gully Rookie)* -> `900` **পাড়ার খেলোয়াড়** *(Para Player)* -> `1,200` **মহল্লার চ্যাম্প** *(Moholla Champ)* -> `1,550` **পাড়া প্রো** *(Para Pro)* -> `2,000` **রুফটপ স্টার** *(Rooftop Star)* -> `2,450` **স্কাইলাইন ফাইটার** *(Skyline Fighter)* -> `2,900` **রুফটপ প্রো** *(Rooftop Pro)* -> `3,400` **ইনডোর মাস্টার** *(Indoor Master)* -> `3,950` **ন্যাশনাল প্রো** *(National Pro)* -> `4,600+` **গ্র্যান্ড প্রো** *(Grand Pro)*
 
 ---
 
@@ -93,22 +268,48 @@
 ### Keyboard Controls (Player 1 / Solo)
 | Key | Action |
 | :---: | :--- |
-| **`W` `A` `S` `D`** *(or Arrow Keys)* | Move & aim shots (`W` deep, `A/D` left/right corner) |
-| **`H`** *(or `Z`)* | **Clear / High Serve**: Tap **`H` at the peak of a jump** for an **Overhead Jump Smash!** |
-| **`J`** *(or `X`)* | **Net Drop / Short Serve**: Tight, soft drop shot over the net |
-| **`Space`** *(or `Left Shift`)* | **Jump / Dive**: Jumps on high shuttles, dives to save distant low shuttles |
-| **`Esc`** / **`M`** | Pause match / Toggle audio |
+| **`W` `A` `S` `D`** *(or Arrow Keys)* | Move & aim across 9 court zones (`W` deep, `S` short, `A/D` left/right corner) |
+| **`H`** *(or `Z`)* | **Clear / Drive / High Serve:** Tap **`H` at jump peak** for an **Overhead Jump Smash!** |
+| **`J`** *(or `X`)* | **Net Drop / Short Serve:** Tap **`J` at jump peak** for a deceptive **Jump Half-Smash!** |
+| **`Space`** *(or `Left Shift`)* | **Jump / Dive:** Leaps on high shuttles, dives to save distant low shuttles |
+| **`Esc`** / **`M`** / **`F11`** | Pause match / Toggle audio / Toggle Desktop Fullscreen |
 
 ### Local 2-Player Mode (Player 2)
-- **Move:** `↑` `↓` `←` `→` · **Clear/Smash:** `1` · **Drop:** `2` · **Jump/Dive:** `0` or `Right Shift`
+- **Move:** `↑` `↓` `←` `→` · **Clear/Smash:** `1` · **Drop/Half-Smash:** `2` · **Jump/Dive:** `0` or `Right Shift`
 
 ### Mobile Touch Controls
 - Automatic **Virtual Joystick** (left) + **3 Smart Action Buttons** (Clear/Smash, Drop, Jump/Dive) on touch devices.
 
 ### Pro Tips
-1. **Overhead Jump Smash:** Fill your **⚡ Power Shot** bar during rallies; when a high shuttle glows **Gold**, press **`Space`** to leap and tap **`H`** at peak height to unleash a blistering Jump Smash (a direct body hit can even knock down an unprepared opponent!).
-2. **Manage Your Energy (`🔋`):** Constant sprinting and diving drains energy and slows movement; return calmly to center court between shots to recharge.
-3. **Unlocking Venues & Tournaments:** Defeat `#1–#11` and the `#12 Venue Boss` on **Medium**, then win **2 out of 3 Rounds (`11 pts` each)** in the **Venue Unlock Match** to open the next venue. Win each tournament trophy to unlock the next cup on the road to the **World Badminton Championship**!
+1. **Overhead Jump Smash & Half-Smash:** Fill your **⚡ Power Shot** bar during rallies; when a high shuttle glows **Gold**, press **`Space`** to leap and tap **`H`** for a full blistering Jump Smash, or tap **`J`** to disguise a sharp **Jump Half-Smash**!
+2. **Manage Your Energy (`🔋`):** Constant sprinting and diving drains stamina and slows movement; recover calmly toward center court between shots.
+3. **Unlocking Venues & World Championship:** Defeat `#1-#11` and the `#12 Venue Boss` on **Medium**, then win **2 out of 3 Rounds (`11 pts` each)** in the **Venue Unlock Match** to open the next venue. Win all **9 Gully Championship Cups** to unlock the **64-Team World Badminton Championship**!
+
+---
+
+## 💻 Local Development & Multi-Platform Builds
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Run local dev server (Web)
+npm run dev
+
+# 3. Build production web bundle (Vercel / PWA)
+npm run build
+
+# 4. Run or build Windows Desktop App (Electron .exe)
+npm run desktop:dev
+npm run build:desktop
+
+# 5. Build CrazyGames submission ZIP
+npm run build:crazygames
+
+# 6. Sync & open Android project (Capacitor)
+npm run cap:sync
+npm run cap:open
+```
 
 ---
 
@@ -117,11 +318,11 @@
 | Category | Technologies |
 | :--- | :--- |
 | **Core Languages** | **JavaScript (ES Modules)**, **HTML5**, **CSS3** |
-| **3D Graphics Engine** | **Three.js** (WebGL, InstancedMesh batching, procedural textures, 3D trophies, projected shadows & winter fog) |
+| **3D Graphics Engine** | **Three.js** (WebGL, InstancedMesh batching, procedural textures, 3D trophies, projected ground shadows & winter fog) |
 | **Audio Engine** | **Web Audio API** (real-time spatial reverb, feather shuttle acoustics & 180 venue SFX) |
 | **Build & Bundling** | **Vite** + **PWA Service Worker** |
 | **Online Multiplayer** | **PeerJS (WebRTC P2P)** |
-| **Desktop App (`.exe`)** | **Electron** + **electron-builder** (NSIS Installer with custom `Gully Racket` folder + In-App Update Notifier) |
+| **Desktop App (`.exe`)** | **Electron** + **electron-builder** (NSIS Installer + Portable `.exe` + Controlled In-App Live Updates) |
 | **Mobile App (Android)** | **Capacitor (`@capacitor/android`)** |
 | **Web Portals** | **Vercel** + **CrazyGames SDK v3** |
 
