@@ -1,4 +1,4 @@
-# 🏸 Gully Racket (`v1.1.0`) | ঢাকার গলি থেকে গ্র্যান্ড এরিনা ব্যাডমিন্টন
+# 🏸 Gully Racket (`v1.2.0`) | ঢাকার গলি থেকে গ্র্যান্ড এরিনা ব্যাডমিন্টন
 
 > **3D Street, Rooftop & World Championship Badminton:** Winter halogen lights, misty Dhaka alleys, steaming pitha stalls, **10 handcrafted 3D arenas**, **267+ unique characters**, **10 tournaments + unlimited Custom Tournament Studio**, **Endless Survival Streak**, **Daily Challenge Missions**, **Post-99 Signature Pro Perks**, **Firebase Cloud Save & Live Top 25 Global Leaderboards**, **1v1 & 2v2 Doubles**, and **true 8-directional shot control**!
 
@@ -8,10 +8,10 @@
 
 | Platform | Version | Status | Play / Download |
 | :--- | :---: | :---: | :--- |
-| 🌐 **Web (Vercel + PWA)** | `v1.1.0` | Live | [Play Free in Browser](https://gullyracket.vercel.app/) *(Instant updates + Installable PWA)* |
-| 💻 **Windows Desktop (`.exe`)** | `v1.1.0` | Live | [Download Windows Setup (`v1.1.0`)](https://github.com/SayhamKayes/Gully-Racket-Game/releases/latest) *(Direct Fullscreen, `F11` toggle, Offline Play & In-App Updates)* |
-| 🕹️ **CrazyGames** | `v1.1.0` | Ready | [Play on CrazyGames](https://www.crazygames.com/) *(SDK v3 integrated)* |
-| 📱 **Android (Google Play)** | `v1.1.0` | Ready | [Get it on Google Play](https://play.google.com/store) *(Capacitor Native Wrapper + Touch Controls)* |
+| 🌐 **Web (Vercel + PWA)** | `v1.2.0` | Live | [Play Free in Browser](https://gullyracket.vercel.app/) *(Instant updates + Installable PWA)* |
+| 💻 **Windows Desktop (`.exe`)** | `v1.2.0` | Live | [Download Windows Setup (`v1.2.0`)](https://github.com/SayhamKayes/Gully-Racket-Game/releases/latest) *(Direct Fullscreen, `F11` toggle, Offline Play & In-App `.exe` Auto-Updates)* |
+| 🕹️ **CrazyGames** | `v1.2.0` | Ready | [Play on CrazyGames](https://www.crazygames.com/) *(SDK v3 integrated)* |
+| 📱 **Android (Google Play)** | `v1.2.0` | Ready | [Get it on Google Play](https://play.google.com/store) *(Capacitor Native Wrapper + Touch Controls)* |
 
 > **Desktop Tip:** The Windows `.exe` launches directly in native fullscreen (press **`F11`** anytime to toggle windowed mode), includes built-in **Exit** buttons in the HUD and Pause menu, runs 100% offline, and notifies you inside the app whenever a new update is published.
 
@@ -111,7 +111,7 @@
 
 ---
 
-## 🚀 What's New in `v1.1.0`
+## 🚀 What's New in `v1.2.0`
 
 - **Tournament Mode Hub (3 Full Tracks):**
   - **Gully Championship (9 Cups):** Sequential knockout cups (`16`, `24`, `32` teams) with 168 unique tournament pros and 9 unique trophies.
@@ -122,16 +122,16 @@
   - **Endless Survival ("অপরাজিত সারভাইভাল"):** 1-life streak challenge with escalating Pro bosses on fresh random arenas and partial energy carry-over.
   - **Daily Challenge Missions & Daily Streak:** 3 fresh deterministic daily missions every day; completing all 3 grows your Daily Streak and unlocks exclusive rewards.
 - **4 Balanced Post-99 Signature Pro Perks & Zero-GPU Milestone Cosmetics:**
-  - Equip 1 Signature Perk per match without breaking 99-stat balance: **Thunder Smash** (`বজ্রস্ম্যাশ`), **Cheetah Reflex** (`চিতা রিফ্লেক্স`), **Net Wizard** (`নেট জাদুকর`), and **Clutch King** (`ক্ল্যাচ কিং`).
-  - Unlock **4 Smash Trails** (reusing existing shuttle trail geometry for 0% extra GPU load), **Golden Champion Racket**, **Champion Gold Jersey**, and **Pro Badges** via win, trophy, and daily streak milestones.
-- **Firebase Cloud Save, In-App Sign-In, Live Top 25 Global Leaderboards & Quick Ranked Matchmaking:**
-  - **In-App Sign-In (Google + Email/Password):** Optional guest-first cloud sync across Web, Windows Desktop `.exe`, and Android with Back buttons and post-1st-match reminder (auto-hidden on CrazyGames).
+  - Equip 1 Signature Perk per match via a clean icon-free dropdown without breaking 99-stat balance: **Thunder Smash** (`বজ্রস্ম্যাশ`), **Cheetah Reflex** (`চিতা রিফ্লেক্স`), **Net Wizard** (`নেট জাদুকর`), and **Clutch King** (`ক্ল্যাচ কিং`).
+  - Unlock and equip **4 Smash Trails** (reusing existing shuttle trail geometry for 0% extra GPU load), **Golden Champion Racket**, **Champion Gold Jersey**, and **Pro Badges** via win, trophy, and daily streak milestones.
+- **Firebase Cloud Save, In-App Sign-In, Account Isolation, Top 25 Global Leaderboards & Quick Ranked Matchmaking:**
+  - **In-App Sign-In (Google + Email/Password) & Clean Multi-Account Sign-Out:** Optional guest-first cloud sync across Web, Windows Desktop `.exe`, and Android with strict per-account `localStorage` isolation (syncs before signing out and resets cleanly to Guest so switching accounts never mixes saves) plus a post-1st-match Sign-In reminder (auto-hidden on CrazyGames).
   - **Live Top 25 Global Leaderboards (3 Tabs):** Monthly auto-resetting **Season Rank** (`0`-reset every month), permanent cumulative **All-Time Rating** (grows endlessly past `5,200+`), and **Survival Streak**, benchmarked with the game's 267+ fighters, automatically replaced as real players climb, plus a pinned **My Rank** bar (`#1`–`#25`, `#25+`, or `N/A`).
   - **Quick Online Ranked Matchmaking:** 10-second live online opponent search without room codes; seamlessly launches a 4,500+ Pro rival if no live player joins in time.
 - **Quick Match `1v1` & `2v2` Doubles:** Pick any fighter from all **267+ characters** (plus custom players) across all **10 arenas** with side-by-side team cards, BWF doubles sidelines, smart AI teammates, and **4 independent Power & Energy HUD bars**.
 - **True 8-Directional 9-Zone Shot Physics & Jump Half-Smash:** Full `WASD` directional aiming across 9 court zones, **Jump Half-Smash (`Space + J`)**, steep/mid/deep jump smashes, tight/classic/slice drops, feint/deception bonus, anatomically accurate Forehand/Backhand lateral dives, and full online guest sync.
-- **5 Pro Racket Ready Stances & Expanded Custom Player Studio:** 5 distinct badminton stances (`Ready`, `High Guard`, `Shoulder`, `Backhand`, `Low Cool`) distributed across all 267+ fighters and selectable in the full-body Custom Player Creator/Editor (with outfit presets, separate Upper, Lower, and 7 3D Shoe styles).
-- **Handcrafted Flat-Vector Main Hub UI & Desktop Improvements:** Procedural 2D canvas court art, matte slate cards, direct native fullscreen on Windows (`F11` toggle), built-in **Exit** buttons, and **in-app Electron modal OAuth window** so desktop players never get kicked out to an external browser.
+- **5 Pro Racket Ready Stances, Unified Branded Dropdowns & 10-Arena Hub Showcase:** 5 distinct badminton stances (`Ready`, `High Guard`, `Shoulder`, `Backhand`, `Low Cool`), full-body Custom Player Studio, unified matte-slate custom `<select>` dropdowns across the entire app, and smooth 10-arena background transitions behind the Main Hub.
+- **Desktop Hybrid `.exe` Auto-Updater & Automated GitHub Releases:** Direct native fullscreen on Windows (`F11` toggle), built-in **Exit** buttons, localhost loopback server + embedded OAuth popup so Google Sign-In works right inside fresh `.exe` installs, **in-app streaming `.exe` auto-downloader with live `% / MB` progress bar**, and automated cross-repo GitHub Actions builds.
 
 ---
 
@@ -215,22 +215,26 @@ flowchart LR
     FINAL --> CEREMONY["3D In-Court Trophy Lifting Ceremony"]
 ```
 
-### Controlled Multi-Platform Update Flow
+### Controlled Multi-Platform Update & Auto-Release Flow
 
 ```mermaid
 sequenceDiagram
-    participant Dev as Developer (GitHub + Vercel)
+    participant Dev as Developer (npm run bump + tag)
+    participant GH as GitHub Actions -> Public Releases
     participant Ver as public/version.json (Vercel)
     participant Desk as Electron Desktop (.exe)
     participant Mob as Android App (Play Store)
 
-    Dev->>Ver: Deploy new UI / features + bump version.json
-    Desk->>Ver: Check desktop.version on launch
-    alt Newer version available
-        Desk-->>Desk: Show In-App Update Modal (optional or forceUpdate)
-        Desk->>Ver: User clicks "Update Now" -> clearCache & load live Vercel bundle
+    Dev->>Ver: Push updated public/version.json to Vercel
+    Dev->>GH: Push vX.Y.Z tag -> auto-build Windows .exe & publish Release
+    Desk->>Ver: Check desktop.version & needsInstaller on launch
+    alt New .exe release (needsInstaller: true)
+        Desk-->>Desk: Show In-App Update Modal with live % / MB progress bar
+        Desk->>GH: Stream new Setup .exe directly inside app & launch installer
+    else Lightweight UI update (needsInstaller: false)
+        Desk-->>Desk: Show In-App Update Modal -> reload live Vercel bundle in 2s
     else Already up to date
-        Desk-->>Desk: Launch directly in fullscreen (live or offline local dist)
+        Desk-->>Desk: Launch directly in fullscreen (localhost loopback offline dist)
     end
     Mob->>Ver: Check android.version on launch
     alt Newer Android build available
@@ -244,6 +248,9 @@ sequenceDiagram
 
 ```text
 GullyRacket/
+├── .github/workflows/
+│   └── release-desktop.yml         # Automated Windows .exe CI build & cross-repo GitHub Release publisher
+├── RELEASE_NOTES.md                # Release changelog used automatically by GitHub Actions Releases
 ├── index.html                      # App shell, modals, tournament bracket & HUD markup
 ├── vite.config.js                  # Multi-target Vite config (web, desktop, mobile, crazygames)
 ├── capacitor.config.json           # Android Capacitor configuration
@@ -256,12 +263,13 @@ GullyRacket/
 │   ├── manifest.json & sw.js       # PWA manifest and offline Service Worker
 │   └── audio/                      # Crowd claps & localized voice callouts
 ├── desktop/
-│   ├── main.cjs                    # Electron main process (fullscreen, F11, in-app OAuth modal, IPC quit, live updates)
-│   ├── preload.cjs                 # Secure contextBridge API (electronAPI)
+│   ├── main.cjs                    # Electron main process (fullscreen, localhost server, OAuth popup, .exe auto-updater)
+│   ├── preload.cjs                 # Secure contextBridge API (electronAPI + download progress IPC)
 │   ├── config.json                 # Live Vercel URL configuration
 │   ├── electron-builder.json       # NSIS installer + portable .exe build config
 │   └── installer.nsh               # Custom NSIS install folder ("Gully Racket")
 ├── scripts/
+│   ├── bump-version.mjs            # One-command version & installer URL bumper (npm run bump)
 │   ├── build-crazygames.mjs        # Automated CrazyGames relative-path bundle & ZIP builder
 │   ├── generate-icons.mjs          # Multi-platform icon generator
 │   └── generate-gemini-voices.mjs  # Voice callout asset generator
@@ -431,6 +439,10 @@ npm run build:crazygames
 # 7. Sync & open Android project (Capacitor)
 npm run cap:sync
 npm run cap:open
+
+# 8. Publish a new release (bumps package.json, brand.js & version.json -> push tag for auto Windows .exe release)
+npm run bump -- 1.3.0
+git tag v1.3.0 && git push origin v1.3.0
 ```
 
 ---
@@ -445,7 +457,8 @@ npm run cap:open
 | **Build & Bundling** | **Vite** + **PWA Service Worker** |
 | **Cloud & Auth** | **Firebase** (In-App Google & Email/Password Auth, Firestore Cloud Save, Top 25 Seasonal Leaderboards & Ranked Matchmaking) |
 | **Online Multiplayer** | **PeerJS (WebRTC P2P)** |
-| **Desktop App (`.exe`)** | **Electron** + **electron-builder** (NSIS Installer + Portable `.exe` + Controlled In-App Live Updates) |
+| **Desktop App (`.exe`)** | **Electron** + **electron-builder** (NSIS Installer + Portable `.exe` + Hybrid In-App `.exe` Auto-Downloader) |
+| **CI/CD & Auto-Releases** | **GitHub Actions** (Automated Windows `.exe` builds & cross-repo GitHub Release publishing) |
 | **Mobile App (Android)** | **Capacitor (`@capacitor/android`)** |
 | **Web Portals** | **Vercel** + **CrazyGames SDK v3** |
 
