@@ -1,6 +1,6 @@
 # 🏸 Gully Racket (`v1.1.0`) | ঢাকার গলি থেকে গ্র্যান্ড এরিনা ব্যাডমিন্টন
 
-> **3D Street, Rooftop & World Championship Badminton:** Winter halogen lights, misty Dhaka alleys, steaming pitha stalls, **10 handcrafted 3D arenas**, **267+ unique characters**, **10 tournaments (including a 64-team 16-Group World Championship)**, **1v1 & 2v2 Doubles**, **true 8-directional shot control**, and high-voltage jump smashes!
+> **3D Street, Rooftop & World Championship Badminton:** Winter halogen lights, misty Dhaka alleys, steaming pitha stalls, **10 handcrafted 3D arenas**, **267+ unique characters**, **10 tournaments + unlimited Custom Tournament Studio**, **Endless Survival Streak**, **Daily Challenge Missions**, **Post-99 Signature Pro Perks**, **Firebase Cloud Save & Live Top 25 Global Leaderboards**, **1v1 & 2v2 Doubles**, and **true 8-directional shot control**!
 
 ---
 
@@ -113,13 +113,25 @@
 
 ## 🚀 What's New in `v1.1.0`
 
-- **Tournament Mode Hub (3 Tracks):** Split into **Gully Championship (9 Cups)**, **World Badminton Championship (64 Teams: 16 Groups of 4 -> Top 2 -> R32 -> R16 -> QF -> SF -> Final)** in an exclusive **World VIP Championship Arena**, and **Custom Tournament (Coming Soon)**.
+- **Tournament Mode Hub (3 Full Tracks):**
+  - **Gully Championship (9 Cups):** Sequential knockout cups (`16`, `24`, `32` teams) with 168 unique tournament pros and 9 unique trophies.
+  - **World Badminton Championship (64 Teams):** 16 Groups of 4 -> Top 2 -> R32 -> R16 -> QF -> SF -> Final inside the exclusive **World VIP Championship Arena**.
+  - **Custom Tournament Studio (Unlocked):** Create unlimited custom cups (`8 / 16 / 32 / 64` teams) in **Knockout** or **Group Stage + Knockout** formats (`2 / 4 / 8 / 16` groups), custom match points (`7 / 11 / 21`), per-group arena assignments across all 10 venues, and **Random Pro Draw or Manual Team Selection** from all 267+ fighters.
 - **3D In-Court Trophy Lifting Ceremony:** Tournament Final champions (both player and opponent) celebrate directly on the court with a two-handed 3D trophy lift, close-up camera, and confetti.
+- **Endless Survival Streak & Daily Challenge Missions:**
+  - **Endless Survival ("অপরাজিত সারভাইভাল"):** 1-life streak challenge with escalating Pro bosses on fresh random arenas and partial energy carry-over.
+  - **Daily Challenge Missions & Daily Streak:** 3 fresh deterministic daily missions every day; completing all 3 grows your Daily Streak and unlocks exclusive rewards.
+- **4 Balanced Post-99 Signature Pro Perks & Zero-GPU Milestone Cosmetics:**
+  - Equip 1 Signature Perk per match without breaking 99-stat balance: **Thunder Smash** (`বজ্রস্ম্যাশ`), **Cheetah Reflex** (`চিতা রিফ্লেক্স`), **Net Wizard** (`নেট জাদুকর`), and **Clutch King** (`ক্ল্যাচ কিং`).
+  - Unlock **4 Smash Trails** (reusing existing shuttle trail geometry for 0% extra GPU load), **Golden Champion Racket**, **Champion Gold Jersey**, and **Pro Badges** via win, trophy, and daily streak milestones.
+- **Firebase Cloud Save, In-App Sign-In, Live Top 25 Global Leaderboards & Quick Ranked Matchmaking:**
+  - **In-App Sign-In (Google + Email/Password):** Optional guest-first cloud sync across Web, Windows Desktop `.exe`, and Android with Back buttons and post-1st-match reminder (auto-hidden on CrazyGames).
+  - **Live Top 25 Global Leaderboards (3 Tabs):** Monthly auto-resetting **Season Rank** (`0`-reset every month), permanent cumulative **All-Time Rating** (grows endlessly past `5,200+`), and **Survival Streak**, benchmarked with the game's 267+ fighters, automatically replaced as real players climb, plus a pinned **My Rank** bar (`#1`–`#25`, `#25+`, or `N/A`).
+  - **Quick Online Ranked Matchmaking:** 10-second live online opponent search without room codes; seamlessly launches a 4,500+ Pro rival if no live player joins in time.
 - **Quick Match `1v1` & `2v2` Doubles:** Pick any fighter from all **267+ characters** (plus custom players) across all **10 arenas** with side-by-side team cards, BWF doubles sidelines, smart AI teammates, and **4 independent Power & Energy HUD bars**.
 - **True 8-Directional 9-Zone Shot Physics & Jump Half-Smash:** Full `WASD` directional aiming across 9 court zones, **Jump Half-Smash (`Space + J`)**, steep/mid/deep jump smashes, tight/classic/slice drops, feint/deception bonus, anatomically accurate Forehand/Backhand lateral dives, and full online guest sync.
-- **5 Pro Racket Ready Stances & Expanded Custom Player Studio:** 5 distinct badminton stances (`Ready`, `High Guard`, `Shoulder`, `Backhand`, `Low Cool`) distributed across all 267+ fighters and selectable in the full-body Custom Player Creator/Editor (with 5 outfit presets, separate Upper, Lower, and 7 3D Shoe styles).
-- **Handcrafted Flat-Vector Main Hub UI:** Replaced static bitmap menu cards with crisp procedural 2D canvas court art, matte slate cards, and live progress badges.
-- **Desktop Direct Fullscreen & Exit Controls:** Native fullscreen startup on Windows (`ready-to-show` + `v1.0.0` backward-compatible auto-fullscreen), `F11` toggle, and working Exit buttons across both fresh and live-updated desktop installs.
+- **5 Pro Racket Ready Stances & Expanded Custom Player Studio:** 5 distinct badminton stances (`Ready`, `High Guard`, `Shoulder`, `Backhand`, `Low Cool`) distributed across all 267+ fighters and selectable in the full-body Custom Player Creator/Editor (with outfit presets, separate Upper, Lower, and 7 3D Shoe styles).
+- **Handcrafted Flat-Vector Main Hub UI & Desktop Improvements:** Procedural 2D canvas court art, matte slate cards, direct native fullscreen on Windows (`F11` toggle), built-in **Exit** buttons, and **in-app Electron modal OAuth window** so desktop players never get kicked out to an external browser.
 
 ---
 
@@ -143,12 +155,13 @@ flowchart TB
         TEX["ProceduralTextures.js (Zero-Image Procedural PBR)"]
     end
 
-    subgraph Systems["Game Data, Progression & Audio"]
+    subgraph Systems["Game Data, Progression, Cloud & Audio"]
         CHARS["characters.js (267+ Unique Fighters + Custom Schema)"]
-        TOURN["TournamentEngine.js + tournamentData.js (9 Cups + 64-Team World Cup)"]
-        STORE["StorageManager.js (localStorage, Shared Rating & 200 SP Pool)"]
-        AUDIO["SoundEngine.js + VenueSoundBank.js (Web Audio + 180 Venue SFX)"]
-        NET["OnlineMultiplayer.js (PeerJS WebRTC P2P Sync)"]
+        PROG["progressionData.js (Seasons, 4 Perks, Trails, Daily Missions)"]
+        TOURN["TournamentEngine.js + tournamentData.js (9 Cups, 64-Team World Cup & Custom Cups)"]
+        STORE["StorageManager.js (Schema v8, Shared SP, Season/All-Time, Cloud Merge)"]
+        AUDIO["SoundEngine.js + VenueSoundBank.js (Web Audio + 190 Venue SFX)"]
+        NET["OnlineMultiplayer.js (PeerJS WebRTC P2P) + FirebaseService.js (Auth, Firestore, Ranked Queue)"]
     end
 
     subgraph Platforms["Multi-Platform Runtime & Live Updates"]
@@ -165,6 +178,7 @@ flowchart TB
     I18N --> CTRL
     CTRL --> ENG
     CTRL --> TOURN
+    CTRL --> PROG
     CTRL --> STORE
     CTRL --> NET
     CTRL --> BRIDGE
@@ -233,13 +247,16 @@ GullyRacket/
 ├── index.html                      # App shell, modals, tournament bracket & HUD markup
 ├── vite.config.js                  # Multi-target Vite config (web, desktop, mobile, crazygames)
 ├── capacitor.config.json           # Android Capacitor configuration
-├── vercel.json                     # Vercel hosting & SPA routing rules
+├── vercel.json                     # Vercel hosting, /trailer rewrite & SPA routing rules
+├── firestore.rules                 # Firestore security rules (cloud saves, leaderboard, matchmaking)
+├── .env.example                    # Firebase client environment template (.env is gitignored)
 ├── public/
 │   ├── version.json                # Remote version manifest for Desktop & Android update popups
+│   ├── trailer.html                # Custom watch-only 120 FPS Full HD trailer player
 │   ├── manifest.json & sw.js       # PWA manifest and offline Service Worker
 │   └── audio/                      # Crowd claps & localized voice callouts
 ├── desktop/
-│   ├── main.cjs                    # Electron main process (fullscreen, F11, IPC quit, live updates)
+│   ├── main.cjs                    # Electron main process (fullscreen, F11, in-app OAuth modal, IPC quit, live updates)
 │   ├── preload.cjs                 # Secure contextBridge API (electronAPI)
 │   ├── config.json                 # Live Vercel URL configuration
 │   ├── electron-builder.json       # NSIS installer + portable .exe build config
@@ -250,30 +267,35 @@ GullyRacket/
 │   └── generate-gemini-voices.mjs  # Voice callout asset generator
 ├── src/
 │   ├── main.js                     # Master UI controller, match orchestration & input bindings
-│   ├── config/brand.js             # Brand metadata, version & desktop installer URL
+│   ├── config/
+│   │   ├── brand.js                # Brand metadata, version & desktop installer URL
+│   │   └── firebase.js             # Firebase config loader with safe offline fallback
 │   ├── i18n/translations.js        # Complete Bengali (BN) & English (EN) localization
-│   ├── network/OnlineMultiplayer.js # PeerJS WebRTC P2P rooms, state sync & rematch invites
+│   ├── network/
+│   │   ├── OnlineMultiplayer.js    # PeerJS WebRTC P2P rooms, state sync & rematch invites
+│   │   └── FirebaseService.js      # Google & Email Auth, Cloud Save, Top 25 Leaderboard & 10s Matchmaking
 │   ├── platform/
 │   │   ├── PlatformBridge.js       # Cross-platform fullscreen, quit, haptics & SDK hooks
 │   │   └── UpdateManager.js        # Semantic version comparison & update modal trigger
-│   ├── storage/StorageManager.js   # Non-destructive localStorage persistence, SP & rankings
+│   ├── storage/StorageManager.js   # Schema v8 persistence, SP, Season/All-Time, Daily, Survival & Cloud merge
 │   ├── styles/main.css             # Responsive glass/matte UI styling & bracket layout
 │   ├── ui/
 │   │   ├── venuePreviews.js        # Procedural 2D Canvas hub cards & venue thumbnails
 │   │   ├── trophies.js             # 10 unique SVG tournament trophy artworks
 │   │   └── icons.js                # Vector UI icons
 │   └── game/
-│       ├── GameEngine.js           # Three.js render loop, 1v1/2v2 rules, AI & 8-dir physics
-│       ├── Shuttlecock.js          # Aerodynamic drag, wind drift, spin & knockdown detection
+│       ├── GameEngine.js           # Three.js render loop, 1v1/2v2 rules, AI, 4 Perks & 8-dir physics
+│       ├── Shuttlecock.js          # Aerodynamic drag, wind drift, spin, smash trails & knockdowns
 │       ├── PlayerMesh.js           # Articulated 3D character rig, 5 stances, dives & trophy lift
 │       ├── SceneBuilder.js         # Court builder, lighting, projected shadows & banners
 │       ├── CrowdBuilder.js         # Instanced animated spectators & tournament festoons
 │       ├── BreathVapor.js          # Winter cold-air breath vapor particles
 │       ├── ProceduralTextures.js   # Procedural court, wood, jersey & signage textures
 │       ├── SoundEngine.js          # Web Audio API synth, spatial acoustics & crowd audio
-│       ├── VenueSoundBank.js       # 180 venue-specific ambient & event sound effects
+│       ├── VenueSoundBank.js       # 190+ venue-specific ambient & event sound effects
 │       ├── characters.js           # 267+ unique fighters + custom player data structures
-│       ├── TournamentEngine.js     # Bracket engine (16/24/32 KO + 16-group 64-team World Cup)
+│       ├── progressionData.js      # Seasonal tiers, 4 Perks, Smash Trails, Exclusive Gear & Daily Missions
+│       ├── TournamentEngine.js     # Bracket engine (16/24/32 KO, 64-team World Cup & Custom 8-64 Cups)
 │       ├── tournamentData.js       # 10 tournament definitions, seedings & unlock rules
 │       ├── venues.js               # 10 venue configs, wind profiles & lighting palettes
 │       └── venues/                 # 10 dedicated 3D arena builders + shared VenueProps.js
@@ -290,15 +312,17 @@ GullyRacket/
 - **টুর্নামেন্ট মোড (Tournament Hub):**
   - **Gully Championship (9 Cups):** Sequential knockout brackets (`16`, `24` with Top-8 Seed Byes, and `32` teams) featuring **168 unique tournament pros**, **9 unique trophies**, festive banners & crowd festoons, fighter switcher, and **live 3D Trophy Lifting Ceremony**.
   - **World Badminton Championship (64 Teams):** Unlocks after winning all 9 Gully Cups. Features **16 Groups of 4** where the Top 2 advance into a 32-team knockout bracket inside the exclusive **World VIP Championship Arena**.
-  - **Custom Tournament:** Planned for an upcoming release (`Coming Soon`).
+  - **Custom Tournament Studio:** Design unlimited custom tournaments (`8 / 16 / 32 / 64` teams) in **Knockout** or **Group Stage + Knockout** (`2 / 4 / 8 / 16` groups of 4), pick match points (`7 / 11 / 21`), assign custom venues per group across all 10 arenas, and choose **Random Pro Draw** or **Manual Team Selection** from all 267+ fighters.
+- **অপরাজিত সারভাইভাল (Endless Survival Streak):** 1-life endless challenge where every consecutive win summons a stronger Pro boss on a random arena with partial energy carry-over and global Survival leaderboard tracking.
+- **ডেইলি চ্যালেঞ্জ মিশন (Daily Missions & Streak):** 3 fresh daily missions every day; completing all 3 increments your Daily Streak and unlocks exclusive Smash Trails and Champion Gear.
 - **কুইক ম্যাচ (Quick Match `1v1` & `2v2` Doubles):** Pick any fighter from the entire **267+ character roster** (plus custom players) across all **10 arenas**. Includes official BWF doubles sidelines, smart complementary AI teammates, and **individual Power Shot & Energy HUD bars for all 4 players**.
-- **বন্ধুর সাথে খেলো (Play with a Friend):** Challenge friends via **Live Online Room Code (WebRTC P2P)** with full 8-directional aiming, dive & stance sync, rematch invites, and instant disconnect alerts, or play **Local 2P Same Keyboard** on one PC.
+- **বন্ধুর সাথে খেলো (Play with a Friend & Quick Ranked Matchmaking):** Challenge friends via **Live Online Room Code (WebRTC P2P)** with full 8-directional aiming, dive & stance sync, rematch invites, and instant disconnect alerts, play **Local 2P Same Keyboard** on one PC, or queue in **Quick Online Ranked Matchmaking** (10s live opponent search with seamless 4,500+ Pro rival fallback).
 - **প্র্যাকটিস মোড (Practice Mode):** Free-court training to sharpen clears, drops, jump half-smashes, jump smashes, and dives.
 
-### Custom Player Studio, 5 Stances & 9-Level RPG Progression
-- **Full-Body Custom Player Creator & Editor:** Design and edit custom players anytime with live full-body preview, **5 outfit presets**, separate **Upper**, **Lower**, **7 3D Shoe Styles**, **Face Styles**, **Hair Styles**, **Body Builds**, **Playing Hand**, **Racket Colors**, and **5 Pro Racket Stances**.
-- **200 Skill Points (SP) & 9 Stat Levels (`30 -> 99`):** Every fighter starts with a balanced **90-point base build** and upgrades **Power**, **Speed**, and **Technique** across **9 levels** with direct 3D physics impact (smash speed, court speed, tight net drops, and reduced out-of-bounds risk).
-- **Shared Account Rank Rating & Shared SP Pool:** Your **Account Rank Rating** and earned **SP Pool** carry across all heroes and custom players, while each character keeps its own custom stat build, **OVR score**, and **Win/Match record**.
+### Custom Player Studio, Post-99 Perks, Cosmetics & Cloud Leaderboards
+- **Full-Body Custom Player Creator & Editor:** Design and edit custom players anytime with live full-body preview, outfit presets (including unlockable **Champion Gold Jersey**), separate **Upper**, **Lower**, **7 3D Shoe Styles**, **Face Styles**, **Hair Styles**, **Body Builds**, **Playing Hand**, **Racket Colors** (including unlockable **Golden Champion Racket**), and **5 Pro Racket Stances**.
+- **200 Skill Points (SP), 9 Stat Levels (`30 -> 99`) & 4 Signature Pro Perks:** Every fighter starts with a balanced **90-point base build** and upgrades **Power**, **Speed**, and **Technique** across **9 levels** with direct 3D physics impact. Beyond 99 mastery, unlock and equip **1 Signature Pro Perk** per match (**Thunder Smash**, **Cheetah Reflex**, **Net Wizard**, **Clutch King**) plus **4 Zero-GPU Smash Trails**.
+- **Firebase Cloud Save & Live Top 25 Global Leaderboards:** Optional **In-App Sign-In (Google & Email/Password)** syncs saves non-destructively across Web, Windows Desktop `.exe`, and Android. Compete on **Top 25 Season Rank** (resets to `0` monthly), permanent cumulative **Top 25 All-Time Rating** (grows endlessly past `5,200+`), and **Top 25 Survival Streak** with a pinned **My Rank** bar (`#1`–`#25`, `#25+`, or `N/A`).
 
 ### True 3D Gameplay, Physics & Audio
 - **8-Directional 9-Zone Shot Control:** Aim deep, mid, or short to the left, center, or right with `WASD` + `H`/`J`, execute **Jump Half-Smashes (`Space + J`)**, steep/mid/deep **Jump Smashes (`Space + H`)**, and deceive opponents with directional feints.
@@ -387,20 +411,24 @@ GullyRacket/
 # 1. Install dependencies
 npm install
 
-# 2. Run local dev server (Web)
+# 2. (Optional) Enable Firebase Cloud Save & Global Leaderboards
+# Copy .env.example to .env and fill in your 6 VITE_FIREBASE_* keys
+# (The game also runs 100% locally/offline with zero errors without .env!)
+
+# 3. Run local dev server (Web)
 npm run dev
 
-# 3. Build production web bundle (Vercel / PWA)
+# 4. Build production web bundle (Vercel / PWA)
 npm run build
 
-# 4. Run or build Windows Desktop App (Electron .exe)
+# 5. Run or build Windows Desktop App (Electron .exe)
 npm run desktop:dev
 npm run build:desktop
 
-# 5. Build CrazyGames submission ZIP
+# 6. Build CrazyGames submission ZIP
 npm run build:crazygames
 
-# 6. Sync & open Android project (Capacitor)
+# 7. Sync & open Android project (Capacitor)
 npm run cap:sync
 npm run cap:open
 ```
@@ -413,8 +441,9 @@ npm run cap:open
 | :--- | :--- |
 | **Core Languages** | **JavaScript (ES Modules)**, **HTML5**, **CSS3** |
 | **3D Graphics Engine** | **Three.js** (WebGL, InstancedMesh batching, procedural textures, 3D trophies, projected ground shadows & winter fog) |
-| **Audio Engine** | **Web Audio API** (real-time spatial reverb, feather shuttle acoustics & 180 venue SFX) |
+| **Audio Engine** | **Web Audio API** (real-time spatial reverb, feather shuttle acoustics & 190+ venue SFX) |
 | **Build & Bundling** | **Vite** + **PWA Service Worker** |
+| **Cloud & Auth** | **Firebase** (In-App Google & Email/Password Auth, Firestore Cloud Save, Top 25 Seasonal Leaderboards & Ranked Matchmaking) |
 | **Online Multiplayer** | **PeerJS (WebRTC P2P)** |
 | **Desktop App (`.exe`)** | **Electron** + **electron-builder** (NSIS Installer + Portable `.exe` + Controlled In-App Live Updates) |
 | **Mobile App (Android)** | **Capacitor (`@capacitor/android`)** |
